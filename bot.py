@@ -823,7 +823,7 @@ def _prompt_next_pokemon(chat_id: int, message_id: int, battle: dict, side_key: 
     update_battle_scene(chat_id, message_id, battle, text, reply_markup={"inline_keyboard": buttons})
 
 
-def _run_wild_turn(chat_id: int, message_id: int, battle: dict, prev_log: str):
+def _run_wild_turn(chat_id: int, message_id: int, battle: dict, prev_log: str, refresh_scene: bool = False):
     """Execute the wild Pokemon's counter-attack turn automatically."""
     wild_side = battle["p2"]
     player_side = battle["p1"]
@@ -868,7 +868,10 @@ def _run_wild_turn(chat_id: int, message_id: int, battle: dict, prev_log: str):
 
     battle["turn"] = "p1"
     text, kb = render_battle(battle, log=log)
-    edit_message(chat_id, message_id, text, reply_markup=kb, is_photo=battle.get("is_photo", False))
+    if refresh_scene:
+        update_battle_scene(chat_id, message_id, battle, text, reply_markup=kb)
+    else:
+        edit_message(chat_id, message_id, text, reply_markup=kb, is_photo=battle.get("is_photo", False))
 
 
 def handle_wild(chat_id: int, user: dict, reply_to: int):
@@ -2221,7 +2224,7 @@ def handle_callback(cb: dict):
                 log = f"Used {item['name']}!"
             answer_callback(cb_id, f"Used {item['name']}!")
             if battle.get("is_wild") or battle.get("is_npc"):
-                _run_wild_turn(chat_id, message_id, battle, log)
+                _run_wild_turn(chat_id, message_id, battle, log, refresh_scene=True)
                 return
             battle["turn"] = opp_key
             text, kb = render_battle(battle, log=log)
@@ -2344,7 +2347,7 @@ def handle_callback(cb: dict):
             answer_callback(cb_id)
             log = f"{turn_side['name']} switched to {new_mon['name']}!"
             if battle.get("is_wild") or battle.get("is_npc"):
-                _run_wild_turn(chat_id, message_id, battle, log)
+                _run_wild_turn(chat_id, message_id, battle, log, refresh_scene=True)
                 return
             battle["turn"] = opp_key
             text, kb = render_battle(battle, log=log)
@@ -2453,7 +2456,7 @@ def handle_callback(cb: dict):
                 return
 
             if battle.get("is_wild") or battle.get("is_npc"):
-                _run_wild_turn(chat_id, message_id, battle, log)
+                _run_wild_turn(chat_id, message_id, battle, log, refresh_scene=True)
                 return
 
             battle["turn"] = opp_key
