@@ -207,6 +207,16 @@ EVOLUTIONS = {
     705: (50, 706),  # Sliggoo -> Goodra
     712: (37, 713),  # Bergmite -> Avalugg
     714: (48, 715),  # Noibat -> Noivern
+    # Zygarde form progression
+    10118: (50, 718),  # Zygarde 10% -> Zygarde 50%
+    718: (75, 10120),  # Zygarde 50% -> Zygarde Complete
+}
+
+# Zygarde forms (PokeAPI IDs & metadata)
+ZYGARDE_FORMS = {
+    "10": {"id": 10118, "name": "Zygarde 10%", "types": ["dragon", "ground"], "hp": 54, "atk": 100, "def": 71, "spd": 115},
+    "50": {"id": 718, "name": "Zygarde 50%", "types": ["dragon", "ground"], "hp": 108, "atk": 100, "def": 121, "spd": 95},
+    "complete": {"id": 10120, "name": "Zygarde Complete", "types": ["dragon", "ground"], "hp": 216, "atk": 100, "def": 121, "spd": 85},
 }
 
 

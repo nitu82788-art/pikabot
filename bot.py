@@ -557,10 +557,23 @@ def handle_pokedex(chat_id: int, args: str, reply_to: int):
         send_message(chat_id, "Usage: <code>/pokedex [shiny] &lt;name or #id&gt;</code>", reply_to=reply_to)
         return
 
+    # Zygarde form aliases (10%, 50%, 100%/complete)
+    zygarde_aliases = {
+        "zygarde-10": "10",
+        "zygarde-10%": "10",
+        "zygarde-50": "50",
+        "zygarde-50%": "50",
+        "zygarde-100": "complete",
+        "zygarde-100%": "complete",
+        "zygarde-complete": "complete",
+    }
+
     info = None
-    if query.isdigit():
+    if query in zygarde_aliases:
+        info = game_data.ZYGARDE_FORMS[zygarde_aliases[query]]
+    elif query.isdigit():
         pid = int(query)
-        if 1 <= pid <= 1025:
+        if 1 <= pid <= 10277:
             info = pokedex.get_pokemon(pid)
     else:
         try:
