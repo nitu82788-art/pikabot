@@ -1499,7 +1499,8 @@ def _start_npc_battle(chat_id: int, user: dict, reply_to: int, npc: dict, mode: 
     if mode == "gym":
         reg_info = game_data.REGIONS.get(region, game_data.REGIONS["kanto"])
         min_id, max_id = reg_info["min_id"], reg_info["max_id"]
-        raw_team = [m for m in raw_team if min_id <= m["pokemon_id"] <= max_id]
+        extra_ids = {10117, 10118, 10120} if region == "kalos" else set()
+        raw_team = [m for m in raw_team if min_id <= m["pokemon_id"] <= max_id or m["pokemon_id"] in extra_ids]
         if not raw_team:
             send_message(
                 chat_id,
