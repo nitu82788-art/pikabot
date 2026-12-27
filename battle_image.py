@@ -75,6 +75,33 @@ def _fetch_url_path(url: str) -> str | None:
     return None
 
 
+SPECIAL_FORM_SLUGS = {
+    10117: "greninja-ash",
+    10118: "zygarde-10",
+    10120: "zygarde-complete",
+}
+
+
+def _fetch_form_sprite_path(pokemon_id: int, back: bool = False) -> str | None:
+    slug = SPECIAL_FORM_SLUGS.get(pokemon_id)
+    if not slug:
+        return None
+    folder = "gen5-back" if back else "gen5"
+    path = os.path.join(SPRITES_DIR, f"form_{slug}_{'back' if back else 'front'}.png")
+    if os.path.isfile(path):
+        return path
+    url = f"https://play.pokemonshowdown.com/sprites/{folder}/{slug}.png"
+    try:
+        resp = requests.get(url, timeout=8)
+        if resp.status_code == 200 and resp.content:
+            with open(path, "wb") as f:
+                f.write(resp.content)
+            return path
+    except requests.RequestException:
+        pass
+    return None
+
+
 def _mega_slug(name: str) -> str | None:
     """Convert 'Mega Charizard X' -> 'charizard-megax', 'Mega Gengar' -> 'gengar-mega'."""
     low = (name or "").lower().strip()
@@ -136,6 +163,9 @@ def build_battle_image(
             mp = _fetch_mega_sprite_path(mon.get("name", ""), back=back)
             if mp:
                 return mp
+        fp = _fetch_form_sprite_path(mon["pokemon_id"], back=back)
+        if fp:
+            return fp
         return _fetch_sprite_path(mon["pokemon_id"], back, bool(mon.get("is_shiny")))
 
     with ThreadPoolExecutor(max_workers=4) as ex:
