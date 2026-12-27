@@ -330,8 +330,9 @@ def grant_xp_and_evolve(mon: dict, gained_xp: int, chat_id: int | None = None, o
         }
 
     mon["xp"] = xp
-    db_name = mon.get("orig_name", name) if mon.get("mega_evolved") else name
-    db.update_pokemon_progress(mon["id"], pid, db_name, level, xp, stats)
+    db_pid = mon.get("orig_id", pid) if mon.get("bond_evolved") else pid
+    db_name = mon.get("orig_name", name) if (mon.get("mega_evolved") or mon.get("bond_evolved")) else name
+    db.update_pokemon_progress(mon["id"], db_pid, db_name, level, xp, stats)
 
     if chat_id and owner_id and mon.get("id"):
         for nm in new_moves_unlocked:
@@ -571,6 +572,8 @@ def handle_pokedex(chat_id: int, args: str, reply_to: int):
     info = None
     if query in zygarde_aliases:
         info = game_data.ZYGARDE_FORMS[zygarde_aliases[query]]
+    elif query in ("ash-greninja", "greninja-ash", "bond-greninja"):
+        info = game_data.ASH_GRENINJA
     elif query.isdigit():
         pid = int(query)
         if 1 <= pid <= 10277:
@@ -2384,6 +2387,22 @@ def handle_callback(cb: dict):
 
             if def_mon["battle_hp"] <= 0:
                 log += f"\n💀 {def_mon['name']} fainted!"
+                # Battle Bond: Greninja (#658) transforms into Ash-Greninja (#10117) on KO
+                if atk_mon.get("pokemon_id") == 658 and not atk_mon.get("bond_evolved"):
+                    atk_mon["orig_id"] = atk_mon["pokemon_id"]
+                    atk_mon["orig_name"] = atk_mon["name"]
+                    atk_mon["orig_atk"] = atk_mon["atk"]
+                    atk_mon["orig_def"] = atk_mon["def"]
+                    atk_mon["orig_spd"] = atk_mon["spd"]
+                    atk_mon["bond_evolved"] = True
+                    atk_mon["mega_evolved"] = True
+                    mult = game_data.ASH_GRENINJA["stat_mult"]
+                    atk_mon["pokemon_id"] = game_data.ASH_GRENINJA["id"]
+                    atk_mon["name"] = game_data.ASH_GRENINJA["name"]
+                    atk_mon["atk"] = int(atk_mon["atk"] * mult)
+                    atk_mon["def"] = int(atk_mon["def"] * mult)
+                    atk_mon["spd"] = int(atk_mon["spd"] * mult)
+                    log += f"\n💧✨ <b>Battle Bond activated!</b> Greninja transformed into <b>Ash-Greninja</b>!"
                 xp_msgs = grant_xp_and_evolve(
                     atk_mon,
                     game_data.xp_gain_for_ko(def_mon["level"]),

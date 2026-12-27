@@ -219,6 +219,18 @@ ZYGARDE_FORMS = {
     "complete": {"id": 10120, "name": "Zygarde Complete", "types": ["dragon", "ground"], "hp": 216, "atk": 100, "def": 121, "spd": 85},
 }
 
+# Ash-Greninja (Battle Bond form)
+ASH_GRENINJA = {
+    "id": 10117,
+    "name": "Ash-Greninja",
+    "types": ["water", "dark"],
+    "hp": 72,
+    "atk": 145,
+    "def": 67,
+    "spd": 132,
+    "stat_mult": 1.25,
+}
+
 
 def xp_for_next_level(level: int) -> int:
     return level * 100 + 100
