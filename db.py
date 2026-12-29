@@ -363,11 +363,11 @@ def get_region(user_id: int) -> str:
     with _conn() as c:
         row = c.execute("SELECT region FROM players WHERE user_id = ?", (user_id,)).fetchone()
         r = row["region"] if row and row["region"] else "kanto"
-        return r if r in ("kanto", "sinnoh", "kalos") else "kanto"
+        return r if r in ("kanto", "hoenn", "sinnoh", "unova", "kalos", "alola") else "kanto"
 
 
 def set_region(user_id: int, region: str):
-    if region not in ("kanto", "sinnoh", "kalos"):
+    if region not in ("kanto", "hoenn", "sinnoh", "unova", "kalos", "alola"):
         return
     with _conn() as c:
         c.execute("UPDATE players SET region = ? WHERE user_id = ?", (region, user_id))

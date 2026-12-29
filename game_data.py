@@ -569,11 +569,24 @@ KANTO_ELITE_FOUR = [
 # Regional metadata & Pokedex ranges
 REGIONS = {
     "kanto": {"name": "Kanto", "min_id": 1, "max_id": 151},
+    "hoenn": {"name": "Hoenn", "min_id": 252, "max_id": 386},
     "sinnoh": {"name": "Sinnoh", "min_id": 387, "max_id": 493},
+    "unova": {"name": "Unova", "min_id": 494, "max_id": 649},
     "kalos": {"name": "Kalos", "min_id": 650, "max_id": 721},
+    "alola": {"name": "Alola", "min_id": 722, "max_id": 809},
 }
 
 REGION_PROFESSORS = {
+    "hoenn": {
+        "name": "Professor Birch",
+        "sprite": "https://play.pokemonshowdown.com/sprites/trainers/birch.png",
+        "intro": "Welcome to the Hoenn region! Pick your starter Pokémon to begin!",
+        "starters": [
+            {"id": 252, "name": "Treecko", "type": "Grass"},
+            {"id": 255, "name": "Torchic", "type": "Fire"},
+            {"id": 258, "name": "Mudkip", "type": "Water"},
+        ],
+    },
     "sinnoh": {
         "name": "Professor Rowan",
         "sprite": "https://play.pokemonshowdown.com/sprites/trainers/rowan.png",
@@ -584,6 +597,16 @@ REGION_PROFESSORS = {
             {"id": 393, "name": "Piplup", "type": "Water"},
         ],
     },
+    "unova": {
+        "name": "Professor Juniper",
+        "sprite": "https://play.pokemonshowdown.com/sprites/trainers/juniper.png",
+        "intro": "Hi! Welcome to the Unova region! Which starter Pokémon will you choose?",
+        "starters": [
+            {"id": 495, "name": "Snivy", "type": "Grass"},
+            {"id": 498, "name": "Tepig", "type": "Fire"},
+            {"id": 501, "name": "Oshawott", "type": "Water"},
+        ],
+    },
     "kalos": {
         "name": "Professor Sycamore",
         "sprite": "https://play.pokemonshowdown.com/sprites/trainers/sycamore.png",
@@ -592,6 +615,16 @@ REGION_PROFESSORS = {
             {"id": 650, "name": "Chespin", "type": "Grass"},
             {"id": 653, "name": "Fennekin", "type": "Fire"},
             {"id": 656, "name": "Froakie", "type": "Water"},
+        ],
+    },
+    "alola": {
+        "name": "Professor Kukui",
+        "sprite": "https://play.pokemonshowdown.com/sprites/trainers/kukui.png",
+        "intro": "Alola! Welcome to the Alola region, cousin! Pick your partner Pokémon!",
+        "starters": [
+            {"id": 722, "name": "Rowlet", "type": "Grass"},
+            {"id": 725, "name": "Litten", "type": "Fire"},
+            {"id": 728, "name": "Popplio", "type": "Water"},
         ],
     },
 }
@@ -885,12 +918,84 @@ KALOS_ELITE_FOUR = [
 ]
 
 
+HOENN_GYMS = [
+    {"name": "Roxanne", "city": "Rustboro City", "badge": "🪨 Stone Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/roxanne.png", "intro": "I'm Roxanne, the Rustboro Gym Leader! Rock-types are tough!", "win": "You proved your strength! Take the Stone Badge!", "lose": "Study up and try again!", "reward": 250, "team": [(74, "Geodude", 12), (299, "Nosepass", 15)]},
+    {"name": "Brawly", "city": "Dewford Town", "badge": "🥊 Knuckle Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/brawly.png", "intro": "I'm Brawly! Dewford's big wave!", "win": "Whoa! You made a bigger splash! Take the Knuckle Badge!", "lose": "That's how we roll in Dewford!", "reward": 300, "team": [(66, "Machop", 16), (307, "Meditite", 16), (296, "Makuhita", 19)]},
+    {"name": "Wattson", "city": "Mauville City", "badge": "⚡ Dynamo Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/wattson.png", "intro": "Wahahaha! I'm Wattson! Prepare to be shocked!", "win": "Wahahaha! You beat me! Here's the Dynamo Badge!", "lose": "Wahahaha! Electrifying victory!", "reward": 350, "team": [(100, "Voltorb", 20), (309, "Electrike", 20), (82, "Magneton", 22), (310, "Manectric", 24)]},
+    {"name": "Flannery", "city": "Lavaridge Town", "badge": "🔥 Heat Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/flannery.png", "intro": "Welcome! I'm Flannery! Feel the heat of my Fire-types!", "win": "Oh! I lost! Take the Heat Badge!", "lose": "Overheated!", "reward": 400, "team": [(322, "Numel", 24), (218, "Slugma", 24), (323, "Camerupt", 26), (324, "Torkoal", 29)]},
+    {"name": "Norman", "city": "Petalburg City", "badge": "⚖️ Balance Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/norman.png", "intro": "I am Norman, the Petalburg Gym Leader! Show me your power!", "win": "I'm proud of you! Take the Balance Badge!", "lose": "Keep growing stronger!", "reward": 450, "team": [(327, "Spinda", 27), (288, "Vigoroth", 27), (264, "Linoone", 29), (289, "Slaking", 31)]},
+    {"name": "Winona", "city": "Fortree City", "badge": "🪶 Feather Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/winona.png", "intro": "We have become one with Bird Pokémon and will soar to victory!", "win": "You soared higher than us! Here's the Feather Badge!", "lose": "The skies belong to us!", "reward": 500, "team": [(333, "Swablu", 29), (357, "Tropius", 29), (279, "Pelipper", 30), (227, "Skarmory", 31), (334, "Altaria", 33)]},
+    {"name": "Tate & Liza", "city": "Mossdeep City", "badge": "🔮 Mind Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/tate.png", "intro": "Our minds are linked! Can you handle our Psychic-types?", "win": "Our link was broken! Take the Mind Badge!", "lose": "Perfect harmony!", "reward": 550, "team": [(344, "Claydol", 41), (178, "Xatu", 41), (337, "Lunatone", 42), (338, "Solrock", 42)]},
+    {"name": "Wallace", "city": "Sootopolis City", "badge": "💧 Rain Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/wallace.png", "intro": "Allow me to show you the elegance of Water-type Pokémon!", "win": "Bravo! You have earned the Rain Badge!", "lose": "A dazzling performance!", "reward": 650, "team": [(370, "Luvdisc", 40), (340, "Whiscash", 42), (364, "Sealeo", 40), (119, "Seaking", 42), (350, "Milotic", 43)]},
+]
+
+HOENN_ELITE_FOUR = [
+    {"name": "Sidney", "title": "Hoenn Elite Four #1", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/sidney.png", "intro": "I'm Sidney! I like your look! Let's battle!", "win": "Well, how do you like that? I lost!", "lose": "Dark-types win again!", "reward": 550, "team": [(262, "Mightyena", 46), (275, "Shiftry", 48), (332, "Cacturne", 46), (342, "Crawdaunt", 48), (359, "Absol", 49)]},
+    {"name": "Phoebe", "title": "Hoenn Elite Four #2", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/phoebe.png", "intro": "I'm Phoebe! Let's see how you handle my Ghost-types!", "win": "Oh, darn! I've gone and lost!", "lose": "Spooky victory!", "reward": 600, "team": [(356, "Dusclops", 48), (354, "Banette", 49), (302, "Sableye", 50), (354, "Banette", 49), (356, "Dusclops", 51)]},
+    {"name": "Glacia", "title": "Hoenn Elite Four #3", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/glacia.png", "intro": "I'm Glacia of the Elite Four! Feel the chill!", "win": "You and your Pokémon have such hot passion!", "lose": "Frozen solid!", "reward": 650, "team": [(364, "Sealeo", 50), (362, "Glalie", 50), (364, "Sealeo", 52), (362, "Glalie", 52), (365, "Walrein", 53)]},
+    {"name": "Drake", "title": "Hoenn Elite Four #4", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/drake.png", "intro": "I am Drake! Face the fury of Dragon-type Pokémon!", "win": "Superb! It's as if you have a real gift!", "lose": "Dragons rule the skies!", "reward": 750, "team": [(372, "Shelgon", 52), (334, "Altaria", 54), (230, "Kingdra", 53), (330, "Flygon", 53), (373, "Salamence", 55)]},
+    {"name": "Champion Steven", "title": "Hoenn Champion", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/steven.png", "intro": "I am Steven, the Hoenn Champion! Show me your best!", "win": "Congratulations! You are the new Hoenn Champion!", "lose": "Truly impressive, but I remain Champion!", "reward": 1200, "team": [(227, "Skarmory", 57), (344, "Claydol", 55), (306, "Aggron", 56), (346, "Cradily", 56), (348, "Armaldo", 56), (376, "Metagross", 58)]},
+]
+
+UNOVA_GYMS = [
+    {"name": "Cilan", "city": "Striaton City", "badge": "🍃 Trio Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/cilan.png", "intro": "It's evaluation time! Let's battle!", "win": "A wonderful battle! Take the Trio Badge!", "lose": "Delicious victory!", "reward": 250, "team": [(506, "Lillipup", 12), (511, "Pansage", 14)]},
+    {"name": "Lenora", "city": "Nacrene City", "badge": "📖 Basic Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/lenora.png", "intro": "I'm Lenora! Show me how you battle!", "win": "You're awesome! Here's the Basic Badge!", "lose": "Back to the library!", "reward": 300, "team": [(507, "Herdier", 18), (505, "Watchog", 20)]},
+    {"name": "Burgh", "city": "Castelia City", "badge": "🐞 Insect Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/burgh.png", "intro": "My Bug Pokémon are pure art! Let's go!", "win": "What a masterpiece! Take the Insect Badge!", "lose": "Bug-type art prevails!", "reward": 350, "team": [(544, "Whirlipede", 21), (557, "Dwebble", 21), (542, "Leavanny", 23)]},
+    {"name": "Elesa", "city": "Nimbasa City", "badge": "⚡ Bolt Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/elesa.png", "intro": "My Electric-types will make your head spin!", "win": "You're dazzling! Take the Bolt Badge!", "lose": "Shocking runway finish!", "reward": 400, "team": [(587, "Emolga", 25), (587, "Emolga", 25), (523, "Zebstrika", 27)]},
+    {"name": "Clay", "city": "Driftveil City", "badge": "🌍 Quake Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/clay.png", "intro": "I'm Clay! Let's see if you can shake my Ground-types!", "win": "Good job, kid! Here's the Quake Badge!", "lose": "Hard as bedrock!", "reward": 450, "team": [(552, "Krokorok", 29), (536, "Palpitoad", 29), (530, "Excadrill", 31)]},
+    {"name": "Skyla", "city": "Mistralton City", "badge": "🪽 Jet Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/skyla.png", "intro": "I'm Skyla! Prepare for takeoff!", "win": "You grounded us! Take the Jet Badge!", "lose": "Clear skies ahead!", "reward": 500, "team": [(528, "Swoobat", 33), (521, "Unfezant", 33), (581, "Swanna", 35)]},
+    {"name": "Brycen", "city": "Icirrus City", "badge": "❄️ Freeze Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/brycen.png", "intro": "Action! Show me your fighting spirit!", "win": "Well played! Accept the Freeze Badge.", "lose": "Cool finish.", "reward": 550, "team": [(583, "Vanillish", 37), (615, "Cryogonal", 37), (614, "Beartic", 39)]},
+    {"name": "Drayden", "city": "Opelucid City", "badge": "🐉 Legend Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/drayden.png", "intro": "I am Drayden! Face the pride of my Dragon-types!", "win": "Splendid! You have earned the Legend Badge!", "lose": "Dragons never falter!", "reward": 650, "team": [(611, "Fraxure", 41), (621, "Druddigon", 41), (612, "Haxorus", 43)]},
+]
+
+UNOVA_ELITE_FOUR = [
+    {"name": "Shauntal", "title": "Unova Elite Four #1", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/shauntal.png", "intro": "I'm Shauntal. Let's write a thrilling Ghost-type battle!", "win": "What a dramatic ending! I'll write about you!", "lose": "A haunting tale!", "reward": 550, "team": [(563, "Cofagrigus", 48), (593, "Jellicent", 48), (623, "Golurk", 48), (609, "Chandelure", 50)]},
+    {"name": "Marshal", "title": "Unova Elite Four #2", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/marshal.png", "intro": "I'm Marshal! Fighting-types never back down!", "win": "You are truly strong! Bravo!", "lose": "True martial mastery!", "reward": 600, "team": [(538, "Throh", 48), (539, "Sawk", 48), (534, "Conkeldurr", 48), (620, "Mienshao", 50)]},
+    {"name": "Grimsley", "title": "Unova Elite Four #3", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/grimsley.png", "intro": "I'm Grimsley. Let's see if luck is on your side!", "win": "It's important to be a good loser. Well done!", "lose": "The house always wins!", "reward": 650, "team": [(560, "Scrafty", 48), (553, "Krookodile", 48), (510, "Liepard", 48), (625, "Bisharp", 50)]},
+    {"name": "Caitlin", "title": "Unova Elite Four #4", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/caitlin.png", "intro": "I'm Caitlin. Do not bore me with a weak battle.", "win": "How refreshing! You defeated me!", "lose": "That was hardly worth waking up for.", "reward": 750, "team": [(579, "Reuniclus", 48), (518, "Musharna", 48), (561, "Sigilyph", 48), (576, "Gothitelle", 50)]},
+    {"name": "Champion Iris", "title": "Unova Champion", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/iris.png", "intro": "I'm Iris, the Unova Champion! Let's have an amazing battle!", "win": "That was so much fun! You're the new Unova Champion!", "lose": "Better luck next time!", "reward": 1200, "team": [(635, "Hydreigon", 57), (621, "Druddigon", 57), (567, "Archeops", 57), (306, "Aggron", 57), (131, "Lapras", 57), (612, "Haxorus", 59)]},
+]
+
+ALOLA_GYMS = [
+    {"name": "Ilima", "city": "Melemele Island", "badge": "⭐ Normalium Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/ilima.png", "intro": "I'm Ilima! Welcome to the first Alola challenge!", "win": "Marvelous! Take the Normalium Badge!", "lose": "A textbook victory!", "reward": 250, "team": [(734, "Yungoos", 12), (235, "Smeargle", 14)]},
+    {"name": "Lana", "city": "Akala Island", "badge": "💧 Waterium Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/lana.png", "intro": "I'm Lana! Are you ready to face my Water-types?", "win": "You reeled in the win! Take the Waterium Badge!", "lose": "Splish splash!", "reward": 300, "team": [(746, "Wishiwashi", 20), (752, "Araquanid", 22)]},
+    {"name": "Kiawe", "city": "Akala Island", "badge": "🔥 Firium Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/kiawe.png", "intro": "Feel the blazing dance of my Fire-type team!", "win": "Your passion burns bright! Take the Firium Badge!", "lose": "Feel the flames!", "reward": 350, "team": [(58, "Growlithe", 22), (758, "Salazzle", 24), (105, "Marowak", 25)]},
+    {"name": "Mallow", "city": "Akala Island", "badge": "🌿 Grassium Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/mallow.png", "intro": "I'm Mallow! Let's cook up a great Grass-type battle!", "win": "Sweet victory! Take the Grassium Badge!", "lose": "A delicious win!", "reward": 400, "team": [(753, "Fomantis", 26), (756, "Shiinotic", 27), (763, "Tsareena", 29)]},
+    {"name": "Sophocles", "city": "Ula'ula Island", "badge": "⚡ Electrium Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/sophocles.png", "intro": "Let's test your circuits with my Electric-types!", "win": "Short-circuited! Here's the Electrium Badge!", "lose": "Shocking success!", "reward": 450, "team": [(777, "Togedemaru", 32), (738, "Vikavolt", 34), (462, "Magnezone", 35)]},
+    {"name": "Acerola", "city": "Ula'ula Island", "badge": "👻 Ghostium Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/acerola.png", "intro": "Hehe! Let's play with my Ghost-type friends!", "win": "Yay, you won! Take the Ghostium Badge!", "lose": "Boo! Gotcha!", "reward": 500, "team": [(770, "Palossand", 38), (778, "Mimikyu", 40), (781, "Dhelmise", 41)]},
+    {"name": "Mina", "city": "Poni Island", "badge": "🧚 Fairium Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/mina.png", "intro": "I'm Mina! Let's paint a Fairy-type battle!", "win": "Far out! Take the Fairium Badge!", "lose": "Colorful win!", "reward": 550, "team": [(743, "Ribombee", 44), (303, "Mawile", 45), (210, "Granbull", 46)]},
+    {"name": "Hapu", "city": "Poni Island", "badge": "🌍 Groundium Badge", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/hapu.png", "intro": "I am Kahuna Hapu! Feel the power of the earth!", "win": "Truly mighty! Here's the Groundium Badge!", "lose": "Ground-shaking victory!", "reward": 650, "team": [(51, "Dugtrio", 47), (330, "Flygon", 48), (423, "Gastrodon", 48), (750, "Mudsdale", 50)]},
+]
+
+ALOLA_ELITE_FOUR = [
+    {"name": "Hala", "title": "Alola Elite Four #1", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/hala.png", "intro": "I am Hala! Face my Fighting-type Pokémon!", "win": "Splendid! You have grown strong!", "lose": "Hoo! Fighting spirit!", "reward": 600, "team": [(297, "Hariyama", 54), (740, "Crabominable", 55), (760, "Bewear", 54), (62, "Poliwrath", 54)]},
+    {"name": "Olivia", "title": "Alola Elite Four #2", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/olivia.png", "intro": "I'm Olivia! Ready to rock?", "win": "You shattered my Rock-types! Nice!", "lose": "Rock solid win!", "reward": 650, "team": [(745, "Lycanroc", 55), (476, "Probopass", 54), (526, "Gigalith", 54), (346, "Cradily", 54)]},
+    {"name": "Acerola", "title": "Alola Elite Four #3", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/acerola.png", "intro": "Welcome back! My Ghost-types are even stronger now!", "win": "Whoa, you're amazing!", "lose": "Spooky sweep!", "reward": 700, "team": [(770, "Palossand", 55), (302, "Sableye", 54), (426, "Drifblim", 54), (478, "Froslass", 54)]},
+    {"name": "Kahili", "title": "Alola Elite Four #4", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/kahili.png", "intro": "I'm Kahili! My Flying-types aim for a hole in one!", "win": "A birdie for you! Well fought!", "lose": "Fore! Victory!", "reward": 800, "team": [(733, "Toucannon", 55), (628, "Braviary", 54), (630, "Mandibuzz", 54), (227, "Skarmory", 54)]},
+    {"name": "Champion Kukui", "title": "Alola Champion", "sprite": "https://play.pokemonshowdown.com/sprites/trainers/kukui.png", "intro": "Bring it on, cousin! Show me everything you learned in Alola!", "win": "Woo! You're the first Alola Champion!", "lose": "What a battle, cousin!", "reward": 1300, "team": [(745, "Lycanroc", 57), (28, "Sandslash", 56), (628, "Braviary", 56), (462, "Magnezone", 56), (143, "Snorlax", 56), (727, "Incineroar", 58)]},
+]
+
+
 def get_region_gyms(region: str) -> list[dict]:
-    return {"kanto": KANTO_GYMS, "sinnoh": SINNOH_GYMS, "kalos": KALOS_GYMS}.get(region, KANTO_GYMS)
+    return {
+        "kanto": KANTO_GYMS,
+        "hoenn": HOENN_GYMS,
+        "sinnoh": SINNOH_GYMS,
+        "unova": UNOVA_GYMS,
+        "kalos": KALOS_GYMS,
+        "alola": ALOLA_GYMS,
+    }.get(region, KANTO_GYMS)
 
 
 def get_region_elite(region: str) -> list[dict]:
-    return {"kanto": KANTO_ELITE_FOUR, "sinnoh": SINNOH_ELITE_FOUR, "kalos": KALOS_ELITE_FOUR}.get(region, KANTO_ELITE_FOUR)
+    return {
+        "kanto": KANTO_ELITE_FOUR,
+        "hoenn": HOENN_ELITE_FOUR,
+        "sinnoh": SINNOH_ELITE_FOUR,
+        "unova": UNOVA_ELITE_FOUR,
+        "kalos": KALOS_ELITE_FOUR,
+        "alola": ALOLA_ELITE_FOUR,
+    }.get(region, KANTO_ELITE_FOUR)
 
 
 # ---------- Rarity, Luck System, Auction & Sell Pricing ----------
