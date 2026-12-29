@@ -231,6 +231,56 @@ ASH_GRENINJA = {
     "stat_mult": 1.25,
 }
 
+# Eternamax Eternatus
+ETERNAMAX = {
+    "id": 10190,
+    "name": "Eternamax Eternatus",
+    "slug": "eternatus-eternamax",
+    "types": ["poison", "dragon"],
+    "hp": 255,
+    "atk": 115,
+    "def": 250,
+    "spd": 130,
+    "hp_mult": 2.0,
+    "stat_mult": 1.35,
+}
+
+# Gigantamax forms: base pokemon_id -> display name & Showdown sprite slug
+GIGANTAMAX_FORMS = {
+    3: {"name": "Gigantamax Venusaur", "slug": "venusaur-gmax"},
+    6: {"name": "Gigantamax Charizard", "slug": "charizard-gmax"},
+    9: {"name": "Gigantamax Blastoise", "slug": "blastoise-gmax"},
+    12: {"name": "Gigantamax Butterfree", "slug": "butterfree-gmax"},
+    25: {"name": "Gigantamax Pikachu", "slug": "pikachu-gmax"},
+    52: {"name": "Gigantamax Meowth", "slug": "meowth-gmax"},
+    68: {"name": "Gigantamax Machamp", "slug": "machamp-gmax"},
+    94: {"name": "Gigantamax Gengar", "slug": "gengar-gmax"},
+    99: {"name": "Gigantamax Kingler", "slug": "kingler-gmax"},
+    131: {"name": "Gigantamax Lapras", "slug": "lapras-gmax"},
+    133: {"name": "Gigantamax Eevee", "slug": "eevee-gmax"},
+    143: {"name": "Gigantamax Snorlax", "slug": "snorlax-gmax"},
+    569: {"name": "Gigantamax Garbodor", "slug": "garbodor-gmax"},
+    809: {"name": "Gigantamax Melmetal", "slug": "melmetal-gmax"},
+    812: {"name": "Gigantamax Rillaboom", "slug": "rillaboom-gmax"},
+    815: {"name": "Gigantamax Cinderace", "slug": "cinderace-gmax"},
+    818: {"name": "Gigantamax Inteleon", "slug": "inteleon-gmax"},
+    823: {"name": "Gigantamax Corviknight", "slug": "corviknight-gmax"},
+    826: {"name": "Gigantamax Orbeetle", "slug": "orbeetle-gmax"},
+    834: {"name": "Gigantamax Drednaw", "slug": "drednaw-gmax"},
+    839: {"name": "Gigantamax Coalossal", "slug": "coalossal-gmax"},
+    841: {"name": "Gigantamax Flapple", "slug": "flapple-gmax"},
+    842: {"name": "Gigantamax Appletun", "slug": "appletun-gmax"},
+    844: {"name": "Gigantamax Sandaconda", "slug": "sandaconda-gmax"},
+    849: {"name": "Gigantamax Toxtricity", "slug": "toxtricity-gmax"},
+    851: {"name": "Gigantamax Centiskorch", "slug": "centiskorch-gmax"},
+    858: {"name": "Gigantamax Hatterene", "slug": "hatterene-gmax"},
+    861: {"name": "Gigantamax Grimmsnarl", "slug": "grimmsnarl-gmax"},
+    869: {"name": "Gigantamax Alcremie", "slug": "alcremie-gmax"},
+    879: {"name": "Gigantamax Copperajah", "slug": "copperajah-gmax"},
+    884: {"name": "Gigantamax Duraludon", "slug": "duraludon-gmax"},
+    892: {"name": "Gigantamax Urshifu", "slug": "urshifu-gmax"},
+}
+
 
 def xp_for_next_level(level: int) -> int:
     return level * 100 + 100

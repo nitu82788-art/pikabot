@@ -102,6 +102,25 @@ def _fetch_form_sprite_path(pokemon_id: int, back: bool = False) -> str | None:
     return None
 
 
+def _fetch_slug_sprite_path(slug: str, back: bool = False) -> str | None:
+    if not slug:
+        return None
+    folder = "gen5-back" if back else "gen5"
+    path = os.path.join(SPRITES_DIR, f"slug_{slug}_{'back' if back else 'front'}.png")
+    if os.path.isfile(path):
+        return path
+    url = f"https://play.pokemonshowdown.com/sprites/{folder}/{slug}.png"
+    try:
+        resp = requests.get(url, timeout=8)
+        if resp.status_code == 200 and resp.content:
+            with open(path, "wb") as f:
+                f.write(resp.content)
+            return path
+    except requests.RequestException:
+        pass
+    return None
+
+
 def _mega_slug(name: str) -> str | None:
     """Convert 'Mega Charizard X' -> 'charizard-megax', 'Mega Gengar' -> 'gengar-mega'."""
     low = (name or "").lower().strip()
@@ -159,6 +178,10 @@ def build_battle_image(
 
     # Fetch sprites in parallel (cached locally)
     def _get_mon_path(mon: dict, back: bool) -> str | None:
+        if mon.get("dmax_slug"):
+            dp = _fetch_slug_sprite_path(mon["dmax_slug"], back=back)
+            if dp:
+                return dp
         if mon.get("mega_evolved"):
             mp = _fetch_mega_sprite_path(mon.get("name", ""), back=back)
             if mp:

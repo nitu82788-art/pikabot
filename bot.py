@@ -330,8 +330,12 @@ def grant_xp_and_evolve(mon: dict, gained_xp: int, chat_id: int | None = None, o
         }
 
     mon["xp"] = xp
-    db_pid = mon.get("orig_id", pid) if mon.get("bond_evolved") else pid
-    db_name = mon.get("orig_name", name) if (mon.get("mega_evolved") or mon.get("bond_evolved")) else name
+    if mon.get("mega_evolved") or mon.get("bond_evolved") or mon.get("dmax_mode"):
+        db_pid = mon.get("orig_id", pid)
+        db_name = mon.get("orig_name", name)
+    else:
+        db_pid = pid
+        db_name = name
     db.update_pokemon_progress(mon["id"], db_pid, db_name, level, xp, stats)
 
     if chat_id and owner_id and mon.get("id"):
@@ -420,6 +424,14 @@ def render_battle(battle: dict, log: str = "") -> tuple[str, dict]:
         and db.get_item_qty(turn_side["id"], mega_info["stone"]) > 0
     ):
         extra_row.append({"text": "💎 Mega Evolve", "callback_data": f"b:{bid}:mega"})
+    if not turn_side.get("used_dmax") and not turn_mon.get("mega_evolved") and not turn_mon.get("dmax_mode"):
+        if turn_mon["pokemon_id"] == 890:
+            dmax_label = "🌀 Eternamax"
+        elif turn_mon["pokemon_id"] in game_data.GIGANTAMAX_FORMS:
+            dmax_label = "🌀 Gigantamax"
+        else:
+            dmax_label = "🌀 Dynamax"
+        extra_row.append({"text": dmax_label, "callback_data": f"b:{bid}:dmax"})
     if extra_row:
         rows.append(extra_row)
     rows.append([{"text": "🔄 Switch", "callback_data": f"b:{bid}:sw"}, end_btn])
@@ -574,6 +586,8 @@ def handle_pokedex(chat_id: int, args: str, reply_to: int):
         info = game_data.ZYGARDE_FORMS[zygarde_aliases[query]]
     elif query in ("ash-greninja", "greninja-ash", "bond-greninja"):
         info = game_data.ASH_GRENINJA
+    elif query in ("eternamax", "eternatus-eternamax", "eternamax-eternatus"):
+        info = game_data.ETERNAMAX
     elif query.isdigit():
         pid = int(query)
         if 1 <= pid <= 10277:
@@ -2157,6 +2171,54 @@ def handle_callback(cb: dict):
                 f"🏆 <b>{opp_side['name']}</b> wins (+100 🪙)! ({turn_side['name']} +25 🪙)",
                 is_photo=is_photo,
             )
+            return
+
+        if action == "dmax":
+            cur_mon = active_mon(turn_side)
+            if turn_side.get("used_dmax") or cur_mon.get("dmax_mode") or cur_mon.get("mega_evolved"):
+                answer_callback(cb_id, "Cannot Dynamax right now!", show_alert=True)
+                return
+            turn_side["used_dmax"] = True
+            cur_mon["orig_id"] = cur_mon["pokemon_id"]
+            cur_mon["orig_name"] = cur_mon["name"]
+            cur_mon["orig_max_hp"] = cur_mon["max_hp"]
+            cur_mon["orig_atk"] = cur_mon["atk"]
+            cur_mon["orig_def"] = cur_mon["def"]
+            cur_mon["orig_spd"] = cur_mon["spd"]
+
+            pid = cur_mon["pokemon_id"]
+            if pid == 890:
+                cur_mon["dmax_mode"] = "emax"
+                cur_mon["dmax_slug"] = game_data.ETERNAMAX["slug"]
+                cur_mon["name"] = game_data.ETERNAMAX["name"]
+                cur_mon["max_hp"] = int(cur_mon["max_hp"] * 2.0)
+                cur_mon["battle_hp"] = int(cur_mon["battle_hp"] * 2.0)
+                cur_mon["atk"] = int(cur_mon["atk"] * 1.35)
+                cur_mon["def"] = int(cur_mon["def"] * 1.35)
+                cur_mon["spd"] = int(cur_mon["spd"] * 1.35)
+                log = f"🌀💥 <b>{cur_mon['orig_name']}</b> transformed into <b>{cur_mon['name']}</b>! (HP doubled, stats +35%!)"
+            elif pid in game_data.GIGANTAMAX_FORMS:
+                gm = game_data.GIGANTAMAX_FORMS[pid]
+                cur_mon["dmax_mode"] = "gmax"
+                cur_mon["dmax_slug"] = gm["slug"]
+                cur_mon["dmax_turns"] = 3
+                cur_mon["name"] = gm["name"]
+                cur_mon["max_hp"] = int(cur_mon["max_hp"] * 2.0)
+                cur_mon["battle_hp"] = int(cur_mon["battle_hp"] * 2.0)
+                cur_mon["atk"] = int(cur_mon["atk"] * 1.25)
+                log = f"🌀✨ <b>{cur_mon['orig_name']}</b> Gigantamaxed into <b>{gm['name']}</b>! (HP doubled, 3 turns!)"
+            else:
+                cur_mon["dmax_mode"] = "dmax"
+                cur_mon["dmax_turns"] = 3
+                cur_mon["name"] = f"Dynamax {cur_mon['orig_name']}"
+                cur_mon["max_hp"] = int(cur_mon["max_hp"] * 2.0)
+                cur_mon["battle_hp"] = int(cur_mon["battle_hp"] * 2.0)
+                cur_mon["atk"] = int(cur_mon["atk"] * 1.20)
+                log = f"🌀 <b>{cur_mon['orig_name']}</b> Dynamaxed! (HP doubled, 3 turns!)"
+
+            answer_callback(cb_id, f"{cur_mon['name']}!")
+            text, kb = render_battle(battle, log=log)
+            update_battle_scene(chat_id, message_id, battle, text, reply_markup=kb)
             return
 
         if action == "mega":
