@@ -24,3 +24,4 @@ python3 bot.py
 - `/duel` or `/pvp` (reply to a player) — Turn-based PvP battle with inline buttons
 - `/leaderboard` — Top trainers by PvP wins & Pokémon caught
 - `/help` — Show command list
+# pika pika
