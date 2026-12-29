@@ -426,12 +426,9 @@ def render_battle(battle: dict, log: str = "") -> tuple[str, dict]:
         extra_row.append({"text": "💎 Mega Evolve", "callback_data": f"b:{bid}:mega"})
     if not turn_side.get("used_dmax") and not turn_mon.get("mega_evolved") and not turn_mon.get("dmax_mode"):
         if turn_mon["pokemon_id"] == 890:
-            dmax_label = "🌀 Eternamax"
+            extra_row.append({"text": "🌀 Eternamax", "callback_data": f"b:{bid}:dmax"})
         elif turn_mon["pokemon_id"] in game_data.GIGANTAMAX_FORMS:
-            dmax_label = "🌀 Gigantamax"
-        else:
-            dmax_label = "🌀 Dynamax"
-        extra_row.append({"text": dmax_label, "callback_data": f"b:{bid}:dmax"})
+            extra_row.append({"text": "🌀 Gigantamax", "callback_data": f"b:{bid}:dmax"})
     if extra_row:
         rows.append(extra_row)
     rows.append([{"text": "🔄 Switch", "callback_data": f"b:{bid}:sw"}, end_btn])
@@ -2208,13 +2205,9 @@ def handle_callback(cb: dict):
                 cur_mon["atk"] = int(cur_mon["atk"] * 1.25)
                 log = f"🌀✨ <b>{cur_mon['orig_name']}</b> Gigantamaxed into <b>{gm['name']}</b>! (HP doubled, 3 turns!)"
             else:
-                cur_mon["dmax_mode"] = "dmax"
-                cur_mon["dmax_turns"] = 3
-                cur_mon["name"] = f"Dynamax {cur_mon['orig_name']}"
-                cur_mon["max_hp"] = int(cur_mon["max_hp"] * 2.0)
-                cur_mon["battle_hp"] = int(cur_mon["battle_hp"] * 2.0)
-                cur_mon["atk"] = int(cur_mon["atk"] * 1.20)
-                log = f"🌀 <b>{cur_mon['orig_name']}</b> Dynamaxed! (HP doubled, 3 turns!)"
+                turn_side["used_dmax"] = False
+                answer_callback(cb_id, "This Pokémon cannot Gigantamax or Eternamax!", show_alert=True)
+                return
 
             answer_callback(cb_id, f"{cur_mon['name']}!")
             text, kb = render_battle(battle, log=log)
